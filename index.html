@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEA RECYCLING - Viên Nén Sinh Khối Từ Phụ Phẩm Cây Chè</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Be Vietnam Pro cho nét chữ tròn trịa, hiện đại, tiếng Việt đẹp -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        display: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        tea: {
+                            50: '#f2f7f2',
+                            100: '#e1ede1',
+                            200: '#c4dbc5',
+                            300: '#98c19a',
+                            400: '#6aa16d',
+                            500: '#49824d',
+                            600: '#356639',
+                            700: '#2a512d',
+                            800: '#1f3b22',
+                            900: '#162b18',
+                        },
+                        earth: {
+                            50: '#f9f6f3',
+                            100: '#f0e9e1',
+                            200: '#dfd1c0',
+                            300: '#ccb499',
+                            400: '#b6926e',
+                            500: '#a37850',
+                            600: '#8a603e',
+                            700: '#6f4c32',
+                            800: '#5a3e2a',
+                            900: '#493323',
+                        },
+                        limeeco: {
+                            400: '#a3e635',
+                            500: '#84cc16',
+                            600: '#65a30d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn nhẹ nhàng */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f2f7f2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #49824d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2a512d;
+        }
+        /* Hiệu ứng nền họa tiết lá nhẹ */
+        .hero-pattern {
+            background-color: #162b18;
+            background-image: radial-gradient(rgba(132, 204, 22, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(163, 120, 80, 0.15) 1px, #162b18 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-tea-50/50 text-gray-800 font-sans antialiased selection:bg-limeeco-400 selection:text-tea-900">
+
+    <!-- 1. HEADER / NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-tea-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tea-600 to-limeeco-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-tea-800 leading-none">
+                            TEA <span class="text-earth-600">RECYCLING</span>
+                        </span>
+                        <span class="text-[10px] sm:text-xs font-medium text-tea-500 tracking-widest uppercase mt-0.5">
+                            Năng lượng xanh từ phụ phẩm cây chè
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 lg:gap-8">
+                    <a href="#home" class="text-sm font-medium text-gray-700 hover:text-tea-600 transition-colors">Trang chủ</a>
+                    <a href="#about" class="text-sm font-medium text-gray-700 hover:text-tea-600 transition-colors">Giới thiệu</a>
+                    <a href="#products" class="text-sm font-medium text-gray-700 hover:text-tea-600 transition-colors">Sản phẩm</a>
+                    <a href="#specs" class="text-sm font-medium text-gray-700 hover:text-tea-600 transition-colors">Thông số kỹ thuật</a>
+                    <a href="#order" class="inline-flex items-center gap-2 bg-tea-600 hover:bg-tea-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        Đặt hàng ngay
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-tea-800 hover:bg-tea-50 focus:outline-none" aria-label="Mở menu">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-tea-100 shadow-lg">
+            <div class="px-4 pt-3 pb-5 space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-tea-50 hover:text-tea-700">Trang chủ</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-tea-50 hover:text-tea-700">Giới thiệu</a>
+                <a href="#products" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-tea-50 hover:text-tea-700">Sản phẩm</a>
+                <a href="#specs" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-tea-50 hover:text-tea-700">Thông số kỹ thuật</a>
+                <a href="#order" class="mobile-link flex items-center justify-center gap-2 mt-3 bg-tea-600 text-white font-semibold px-4 py-3 rounded-xl shadow">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    Đặt hàng ngay
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero-pattern relative overflow-hidden text-white pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <!-- Decorative blobs -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-limeeco-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-earth-500/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tea-800/80 border border-limeeco-400/30 text-limeeco-400 text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+                        <i data-lucide="sprout" class="w-4 h-4"></i>
+                        <span>Giải pháp năng lượng tuần hoàn từ vùng chè Việt Nam</span>
+                    </div>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-tight mb-6">
+                        Viên Nén Sinh Khối Từ <span class="text-transparent bg-clip-text bg-gradient-to-r from-limeeco-400 to-tea-200">Phụ Phẩm Cây Chè</span>
+                    </h1>
+                    <p class="text-tea-100 text-base sm:text-lg lg:text-xl leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Chuyển hoá cành chè sau đốn tỉa và rơm, trấu thành nguồn nhiên liệu sạch cho gia đình và nhà xưởng.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#order" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-limeeco-500 hover:bg-limeeco-400 text-tea-900 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-limeeco-500/20 transition-all transform hover:-translate-y-0.5">
+                            <i data-lucide="flame" class="w-5 h-5"></i>
+                            Đặt hàng ngay
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-4 rounded-2xl backdrop-blur-sm transition-all">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                            Tìm hiểu thêm
+                        </a>
+                    </div>
+
+                    <!-- Quick stats -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 mt-12 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-limeeco-400">4500-4800</div>
+                            <div class="text-xs sm:text-sm text-tea-200 mt-1">kcal/kg Nhiệt trị</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-limeeco-400">-85%</div>
+                            <div class="text-xs sm:text-sm text-tea-200 mt-1">Khí thải CO₂</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Illustration Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="bg-gradient-to-br from-tea-800 to-earth-900 p-6 sm:p-8 rounded-3xl border border-tea-600/40 shadow-2xl relative overflow-hidden">
+                            <!-- Custom SVG Illustration of Tea Biomass Pellets -->
+                            <div class="aspect-square rounded-2xl bg-gradient-to-b from-tea-700/60 to-earth-800/80 flex flex-col items-center justify-center p-6 relative border border-white/10">
+                                <svg viewBox="0 0 240 240" class="w-full h-full max-w-[260px] drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Background Circle -->
+                                    <circle cx="120" cy="120" r="95" fill="rgba(163, 230, 53, 0.1)" stroke="rgba(163, 230, 53, 0.3)" stroke-width="2" stroke-dasharray="6 6"/>
+                                    <!-- Tea Leaf Behind -->
+                                    <path d="M55 95 C 40 50, 85 25, 115 65 C 95 95, 70 100, 55 95 Z" fill="#65a30d" opacity="0.9"/>
+                                    <path d="M55 95 Q 85 70 112 67" stroke="#e1ede1" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <path d="M185 90 C 205 55, 165 25, 130 60 C 145 90, 170 95, 185 90 Z" fill="#49824d" opacity="0.9"/>
+                                    <path d="M185 90 Q 158 70 133 62" stroke="#e1ede1" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <!-- Pellets Pile -->
+                                    <!-- Pellet 1 -->
+                                    <g transform="translate(65, 115) rotate(-18)">
+                                        <rect x="0" y="0" width="46" height="18" rx="9" fill="#8a603e"/>
+                                        <ellipse cx="40" cy="9" rx="6" ry="9" fill="#b6926e"/>
+                                        <ellipse cx="40" cy="9" rx="3" ry="5" fill="#6f4c32"/>
+                                    </g>
+                                    <!-- Pellet 2 -->
+                                    <g transform="translate(120, 108) rotate(25)">
+                                        <rect x="0" y="0" width="50" height="19" rx="9.5" fill="#6f4c32"/>
+                                        <ellipse cx="6" cy="9.5" rx="6" ry="9.5" fill="#a37850"/>
+                                        <ellipse cx="6" cy="9.5" rx="3" ry="5" fill="#493323"/>
+                                    </g>
+                                    <!-- Pellet 3 -->
+                                    <g transform="translate(88, 135) rotate(8)">
+                                        <rect x="0" y="0" width="54" height="20" rx="10" fill="#a37850"/>
+                                        <ellipse cx="47" cy="10" rx="6.5" ry="10" fill="#ccb499"/>
+                                        <ellipse cx="47" cy="10" rx="3" ry="5" fill="#6f4c32"/>
+                                    </g>
+                                    <!-- Pellet 4 -->
+                                    <g transform="translate(58, 152) rotate(12)">
+                                        <rect x="0" y="0" width="48" height="18" rx="9" fill="#6f4c32"/>
+                                        <ellipse cx="6" cy="9" rx="6" ry="9" fill="#b6926e"/>
+                                    </g>
+                                    <!-- Pellet 5 -->
+                                    <g transform="translate(128, 150) rotate(-15)">
+                                        <rect x="0" y="0" width="48" height="18" rx="9" fill="#8a603e"/>
+                                        <ellipse cx="42" cy="9" rx="6" ry="9" fill="#ccb499"/>
+                                    </g>
+                                    <!-- Pellet 6 (top front) -->
+                                    <g transform="translate(96, 165) rotate(-4)">
+                                        <rect x="0" y="0" width="52" height="19" rx="9.5" fill="#5a3e2a"/>
+                                        <ellipse cx="45" cy="9.5" rx="6" ry="9.5" fill="#a37850"/>
+                                    </g>
+                                    <!-- Flame Sparkle -->
+                                    <path d="M120 42 C 120 42, 135 60, 135 72 C 135 80, 128 87, 120 87 C 112 87, 105 80, 105 72 C 105 60, 120 42, 120 42 Z" fill="#f59e0b"/>
+                                    <path d="M120 56 C 120 56, 128 66, 128 73 C 128 78, 124 82, 120 82 C 116 82, 112 78, 112 73 C 112 66, 120 56, 120 56 Z" fill="#fef08a"/>
+                                </svg>
+                                <div class="mt-4 text-center">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-earth-700/80 text-earth-100 text-xs font-semibold tracking-wide">
+                                        Đường kính 6mm - 8mm • Độ ẩm &lt; 10%
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Floating badge -->
+                            <div class="mt-5 flex items-center justify-between bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-limeeco-500/20 flex items-center justify-center text-limeeco-400">
+                                        <i data-lucide="recycle" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Không hóa chất kết dính</div>
+                                        <div class="text-xs text-tea-200">Kết dính tự nhiên bằng Lignin</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VỀ CHÚNG TÔI / LỢI ÍCH -->
+    <section id="about" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-tea-600 font-semibold text-sm uppercase tracking-wider mb-2">Vì sao chọn TEA RECYCLING?</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-tea-900 mb-4">
+                    Ưu Điểm Vượt Trội Của Viên Nén Sinh Khối Cây Chè
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                    Thay vì đốt bỏ cành chè và rơm trấu gây ô nhiễm không khí, chúng tôi ứng dụng công nghệ ép nén áp suất cao để tạo ra nguồn năng lượng sạch, hiệu quả kinh tế cao cho gia đình và công nghiệp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-tea-50/60 hover:bg-white rounded-3xl p-7 border border-tea-100 hover:border-tea-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-tea-600 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                        <i data-lucide="recycle" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-tea-900 mb-3">Tái Chế 100% Phụ Phẩm</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Tận dụng triệt để cành chè sau đốn tỉa và phụ phẩm từ cây lúa (rơm, trấu). Không sử dụng keo hay phụ gia hóa học độc hại.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-earth-50/60 hover:bg-white rounded-3xl p-7 border border-earth-100 hover:border-earth-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-earth-600 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-tea-900 mb-3">Nhiệt Lượng Cao &amp; Cháy Lâu</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Độ nén chặt giúp cháy ổn định, ít khói, ít tro.
+                    </p>
+                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-tea-50/60 hover:bg-white rounded-3xl p-7 border border-tea-100 hover:border-tea-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-tea-600 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                        <i data-lucide="recycle" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-tea-900 mb-3">Tái Chế 100% Phụ Phẩm</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Tận dụng triệt để cành chè sau đốn tỉa và phụ phẩm từ cây lúa (rơm, trấu). Không sử dụng keo hay phụ gia hóa học độc hại.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-tea-50/60 hover:bg-white rounded-3xl p-7 border border-tea-100 hover:border-tea-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-limeeco-600 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                        <i data-lucide="wind" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-tea-900 mb-3">Giảm Phát Thải CO₂</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Gần như trung hòa carbon, giúp bảo vệ môi trường và sức khỏe người sử dụng.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-earth-50/60 hover:bg-white rounded-3xl p-7 border border-earth-100 hover:border-earth-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-tea-800 text-limeeco-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                        <i data-lucide="piggy-bank" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-tea-900 mb-3">Tiết Kiệm Chi Phí</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Tiết kiệm từ 30% - 45% chi phí nhiên liệu so với gas, dầu DO hay điện năng khi dùng cho lò hơi, bếp đun, sưởi ấm.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. THÔNG TIN SẢN PHẨM & BẢNG GIÁ -->
+    <section id="products" class="py-16 lg:py-24 bg-tea-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-tea-600 font-semibold text-sm uppercase tracking-wider mb-2">Sản phẩm &amp; Bảng giá tham khảo</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-tea-900 mb-4">
+                    Các Gói Viên Nén Sinh Khối TEA RECYCLING
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg">
+                    Chọn gói sản phẩm phù hợp với nhu cầu sử dụng của bạn. Nhấn <strong>"Chọn mua"</strong> để hệ thống tự động điền thông tin xuống đơn đặt hàng.
+                </p>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-16">
+                <!-- Gói 1: Dùng thử 5kg -->
+                <div class="bg-white rounded-3xl p-8 border border-tea-100 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-tea-100 text-tea-700 text-xs font-bold uppercase">Hộ gia đình / Dùng thử</span>
+                            <i data-lucide="package" class="w-6 h-6 text-tea-500"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-tea-900 mb-2">Bao Dùng Thử 5kg</h3>
+                        <p class="text-sm text-gray-500 mb-6">Phù hợp để đun bếp nấu ăn, sưởi ấm gia đình, đốt lò nướng BBQ hoặc trải nghiệm chất lượng.</p>
+                        <div class="mb-6 pb-6 border-b border-gray-100">
+                            <span class="font-display font-bold text-4xl text-earth-700">12.500₫</span>
+                            <span class="text-gray-500 text-sm"> / bao 5kg</span>
+                            <div class="text-xs text-tea-600 mt-1 font-medium">≈ 2.500₫ / kg</div>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-600 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-600 shrink-0"></i>
+                                <span>Đóng bao kraft chống ẩm tiện lợi</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-600 shrink-0"></i>
+                                <span>Kích thước viên: Ø 6mm, dễ bén lửa</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-600 shrink-0"></i>
+                                <span>Ít khói, hương trà tự nhiên dễ chịu</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectProduct('5kg', 1, 12500)" class="w-full py-3.5 px-6 rounded-2xl bg-tea-100 hover:bg-tea-600 text-tea-800 hover:text-white font-bold transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Chọn mua gói này
+                    </button>
+                </div>
+
+                <!-- Gói 2: Tiêu chuẩn 20kg (Phổ biến) -->
+                <div class="bg-tea-900 text-white rounded-3xl p-8 border-2 border-limeeco-400 shadow-2xl transform md:-translate-y-4 flex flex-col justify-between relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-limeeco-500 text-tea-900 text-xs font-bold uppercase px-4 py-1.5 rounded-full shadow">
+                        Được chọn nhiều nhất
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-limeeco-400 text-xs font-bold uppercase">Quán ăn / Trang trại</span>
+                            <i data-lucide="flame" class="w-6 h-6 text-limeeco-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white mb-2">Bao Tiêu Chuẩn 20kg</h3>
+                        <p class="text-sm text-tea-200 mb-6">Lựa chọn tối ưu cho bếp ăn, nhà hàng, lò sấy nông sản mini và sưởi ấm trang trại.</p>
+                        <div class="mb-6 pb-6 border-b border-white/15">
+                            <span class="font-display font-bold text-4xl text-limeeco-400">50.000₫</span>
+                            <span class="text-tea-200 text-sm"> / bao 20kg</span>
+                            <div class="text-xs text-limeeco-300 mt-1 font-medium">≈ 2.500₫ / kg</div>
+                        </div>
+                        <ul class="space-y-3 text-sm text-tea-100 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-400 shrink-0"></i>
+                                <span>Bao PP dệt lót PE chống thấm nước</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-400 shrink-0"></i>
+                                <span>Kích thước viên: Ø 6mm hoặc Ø 8mm</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-400 shrink-0"></i>
+                                <span>Nhiệt trị ổn định, hàm lượng tro cực thấp</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-400 shrink-0"></i>
+                                <span>Hỗ trợ giao hàng nhanh toàn quốc</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectProduct('20kg', 1, 50000)" class="w-full py-4 px-6 rounded-2xl bg-limeeco-500 hover:bg-limeeco-400 text-tea-900 font-bold transition-colors flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        Chọn mua gói này
+                    </button>
+                </div>
+
+                <!-- Gói 3: Sỉ / Công nghiệp 1 tấn -->
+                <div class="bg-white rounded-3xl p-8 border border-tea-100 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-earth-100 text-earth-700 text-xs font-bold uppercase">Nhà máy / Lò hơi</span>
+                            <i data-lucide="factory" class="w-6 h-6 text-earth-600"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-tea-900 mb-2">Đơn Hàng Sỉ 1 Tấn</h3>
+                        <p class="text-sm text-gray-500 mb-6">Giải pháp nhiên liệu công nghiệp ổn định, lâu dài cho lò hơi, nhà máy dệt, sấy chè, chế biến thực phẩm.</p>
+                        <div class="mb-6 pb-6 border-b border-gray-100">
+                            <span class="font-display font-bold text-4xl text-earth-700">2.500.000₫</span>
+                            <span class="text-gray-500 text-sm"> / tấn</span>
+                            <div class="text-xs text-tea-600 mt-1 font-medium">≈ 2.500₫ / kg</div>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-600 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-600 shrink-0"></i>
+                                <span>Đóng bao Jumbo 1 tấn hoặc bao 25kg/50kg</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-600 shrink-0"></i>
+                                <span>Tùy chỉnh đường kính Ø 8mm tiêu chuẩn lò hơi</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-limeeco-600 shrink-0"></i>
+                                <span>Xuất hóa đơn VAT &amp; hợp đồng định kỳ</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectProduct('1tan', 1, 2500000)" class="w-full py-3.5 px-6 rounded-2xl bg-earth-100 hover:bg-earth-600 text-earth-800 hover:text-white font-bold transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Chọn mua gói này
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thông số kỹ thuật cơ bản -->
+            <div id="specs" class="bg-white rounded-3xl p-6 sm:p-10 border border-tea-100 shadow-sm scroll-mt-24">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-2xl text-tea-900">Thông Số Kỹ Thuật Tiêu Chuẩn</h3>
+                        <p class="text-sm text-gray-500 mt-1">Kết quả kiểm nghiệm mẫu viên nén sinh khối từ phụ phẩm cây chè</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tea-50 text-tea-700 text-xs font-semibold border border-tea-200 self-start">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        Đạt chuẩn nhiên liệu sạch
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="bg-tea-50/70 rounded-2xl p-5 border border-tea-100">
+                        <div class="text-xs font-semibold text-tea-600 uppercase tracking-wider mb-1">Đường kính</div>
+                        <div class="font-display font-bold text-2xl text-tea-900">6 – 8 mm</div>
+                        <div class="text-xs text-gray-500 mt-1">Chiều dài: 10 – 35 mm</div>
+                    </div>
+                    <div class="bg-earth-50/70 rounded-2xl p-5 border border-earth-100">
+                        <div class="text-xs font-semibold text-earth-600 uppercase tracking-wider mb-1">Nhiệt trị (GCV)</div>
+                        <div class="font-display font-bold text-2xl text-earth-800">4.500 – 4.800</div>
+                        <div class="text-xs text-gray-500 mt-1">Đơn vị: kcal / kg</div>
+                    </div>
+                    <div class="bg-tea-50/70 rounded-2xl p-5 border border-tea-100">
+                        <div class="text-xs font-semibold text-tea-600 uppercase tracking-wider mb-1">Độ ẩm</div>
+                        <div class="font-display font-bold text-2xl text-tea-900">&lt; 10%</div>
+                        <div class="text-xs text-gray-500 mt-1">Bảo quản khô ráo lâu dài</div>
+                    </div>
+                    <div class="bg-earth-50/70 rounded-2xl p-5 border border-earth-100">
+                        <div class="text-xs font-semibold text-earth-600 uppercase tracking-wider mb-1">Hàm lượng tro</div>
+                        <div class="font-display font-bold text-2xl text-earth-800">&lt; 2.5%</div>
+                        <div class="text-xs text-gray-500 mt-1">Tro có thể bón lại cây trồng</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. QUY TRÌNH SẢN XUẤT KHÉP KÍN -->
+    <section class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-tea-600 font-semibold text-sm uppercase tracking-wider mb-2">Công nghệ tuần hoàn</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-tea-900 mb-4">
+                    Quy Trình Sản Xuất Khép Kín
+                </h2>
+                <p class="text-gray-600 text-base">
+                    Đảm bảo chất lượng đồng đều trên từng viên nén từ nguyên liệu phụ phẩm sạch tại địa phương.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Connector Line (Desktop) -->
+                <div class="hidden lg:block absolute top-12 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-tea-200 via-limeeco-400 to-earth-300 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 text-center group">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-tea-50 border-2 border-tea-200 group-hover:border-tea-600 flex items-center justify-center mb-6 shadow-sm transition-all group-hover:-translate-y-1 relative">
+                        <span class="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-tea-700 text-white font-display font-bold text-sm flex items-center justify-center shadow">1</span>
+                        <i data-lucide="trees" class="w-10 h-10 text-tea-700"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-tea-900 mb-2">Thu Gom Phụ Phẩm</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Thu gom cành chè khô, rơm và trấu từ các hộ, hợp tác xã tại địa phương.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 text-center group">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-earth-50 border-2 border-earth-200 group-hover:border-earth-600 flex items-center justify-center mb-6 shadow-sm transition-all group-hover:-translate-y-1 relative">
+                        <span class="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-earth-600 text-white font-display font-bold text-sm flex items-center justify-center shadow">2</span>
+                        <i data-lucide="sun" class="w-10 h-10 text-earth-600"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-tea-900 mb-2">Nghiền &amp; Sấy Khô</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Băm nghiền mịn đồng nhất và sấy khô kiểm soát độ ẩm xuống dưới mức 10% - 12%.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 text-center group">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-tea-50 border-2 border-limeeco-400 group-hover:border-limeeco-600 flex items-center justify-center mb-6 shadow-sm transition-all group-hover:-translate-y-1 relative">
+                        <span class="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-limeeco-600 text-white font-display font-bold text-sm flex items-center justify-center shadow">3</span>
+                        <i data-lucide="gauge" class="w-10 h-10 text-limeeco-600"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-tea-900 mb-2">Ép Nén Áp Suất Cao</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Ép đùn qua khuôn nhiệt độ &amp; áp suất cao giúp lignin tự nhiên kết dính chắc chắn.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 text-center group">
+                    <div class="w-24 h-24 mx-auto rounded-3xl bg-earth-50 border-2 border-tea-200 group-hover:border-tea-700 flex items-center justify-center mb-6 shadow-sm transition-all group-hover:-translate-y-1 relative">
+                        <span class="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-tea-800 text-white font-display font-bold text-sm flex items-center justify-center shadow">4</span>
+                        <i data-lucide="truck" class="w-10 h-10 text-tea-800"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-tea-900 mb-2">Đóng Gói &amp; Phân Phối</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Làm nguội, sàng lọc bụi mịn, đóng bao chống ẩm và vận chuyển tận nơi cho khách hàng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FORM ĐẶT HÀNG TRỰC TUYẾN -->
+    <section id="order" class="py-16 lg:py-24 bg-gradient-to-b from-tea-50 to-tea-100/80 scroll-mt-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2rem] shadow-2xl overflow-hidden border border-tea-200/70">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left info column -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-tea-800 to-tea-900 text-white p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-limeeco-400 text-xs font-semibold mb-6">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                Đặt hàng nhanh chóng
+                            </span>
+                            <h2 class="font-display font-bold text-3xl leading-tight mb-4">
+                                Đặt Hàng Trực Tuyến
+                            </h2>
+                            <p class="text-tea-200 text-sm leading-relaxed mb-8">
+                                Vui lòng điền đầy đủ thông tin nhận hàng. Đội ngũ <strong class="text-white">TEA RECYCLING</strong> sẽ liên hệ xác nhận và giao hàng sớm nhất đến bạn.
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-limeeco-400">
+                                        <i data-lucide="truck" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Giao hàng linh hoạt</div>
+                                        <div class="text-xs text-tea-200">Hỗ trợ ship lẻ toàn quốc &amp; xe tải cho đơn sỉ.</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-limeeco-400">
+                                        <i data-lucide="badge-check" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Kiểm tra trước khi thanh toán</div>
+                                        <div class="text-xs text-tea-200">Cam kết viên nén khô ráo, đúng quy cách.</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-limeeco-400">
+                                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Hotline tư vấn sỉ</div>
+                                        <a href="tel:0393732818" class="text-xs text-limeeco-300 font-medium hover:underline">0393 732 818 (Zalo / Call)</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Summary Box inside left column (visible on desktop) -->
+                        <div class="hidden lg:block mt-10 bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
+                            <div class="text-xs text-tea-200 uppercase tracking-wider mb-2">Tạm tính đơn hàng</div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span id="summary-package-name">Bao tiêu chuẩn 20kg</span>
+                                <span id="summary-qty-text">x 1</span>
+                            </div>
+                            <div class="h-px bg-white/15 my-3"></div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-tea-100">Tổng tiền dự kiến:</span>
+                                <span id="summary-total-desktop" class="font-display font-bold text-2xl text-limeeco-400">50.000₫</span>
+                            </div>
+                            <p class="text-[11px] text-tea-300 mt-2">* Giá tham khảo, chưa bao gồm phí vận chuyển (nếu có).</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Form column -->
+                    <div class="lg:col-span-7 p-6 sm:p-10">
+                        <form id="order-form" class="space-y-5" novalidate>
+                            <!-- Họ và tên -->
+                            <div>
+                                <label for="fullname" class="block text-sm font-semibold text-tea-900 mb-1.5">
+                                    Họ và tên <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 pointer-events-none">
+                                        <i data-lucide="user" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="text" id="fullname" name="fullname" required placeholder="VD: Nguyễn Văn An"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:border-tea-600 focus:ring-2 focus:ring-tea-200 outline-none transition-all text-sm">
+                                </div>
+                                <p id="error-fullname" class="hidden text-xs text-red-500 mt-1">Vui lòng nhập họ và tên của bạn.</p>
+                            </div>
+
+                            <!-- Số điện thoại -->
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-tea-900 mb-1.5">
+                                    Số điện thoại <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 pointer-events-none">
+                                        <i data-lucide="phone" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="tel" id="phone" name="phone" required placeholder="VD: 0987654321"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:border-tea-600 focus:ring-2 focus:ring-tea-200 outline-none transition-all text-sm">
+                                </div>
+                                <p id="error-phone" class="hidden text-xs text-red-500 mt-1">Vui lòng nhập số điện thoại hợp lệ (10-11 số).</p>
+                            </div>
+
+                            <!-- Chọn gói sản phẩm & Số lượng -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <div class="sm:col-span-7">
+                                    <label for="package" class="block text-sm font-semibold text-tea-900 mb-1.5">
+                                        Gói sản phẩm <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="package" name="package"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-tea-600 focus:ring-2 focus:ring-tea-200 outline-none transition-all text-sm bg-white">
+                                        <option value="5kg" data-price="12500" data-unit="bao 5kg">Bao dùng thử 5kg (12.500₫/bao)</option>
+                                        <option value="20kg" data-price="50000" data-unit="bao 20kg" selected>Bao tiêu chuẩn 20kg (50.000₫/bao)</option>
+                                        <option value="1tan" data-price="2500000" data-unit="tấn">Đơn hàng sỉ 1 tấn (2.500.000₫/tấn)</option>
+                                        <option value="le" data-price="2500" data-unit="kg">Mua lẻ theo kg (2.500₫/kg)</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-5">
+                                    <label for="quantity" class="block text-sm font-semibold text-tea-900 mb-1.5">
+                                        Số lượng đặt (<span id="unit-label">bao 20kg</span>) <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="flex items-center">
+                                        <button type="button" id="qty-minus" class="w-11 h-11 rounded-l-xl border border-r-0 border-gray-300 bg-gray-50 hover:bg-tea-100 text-tea-800 font-bold text-lg flex items-center justify-center transition-colors">-</button>
+                                        <input type="number" id="quantity" name="quantity" min="1" value="1" required
+                                            class="w-full h-11 text-center border-y border-gray-300 focus:border-tea-600 outline-none text-sm font-bold">
+                                        <button type="button" id="qty-plus" class="w-11 h-11 rounded-r-xl border border-l-0 border-gray-300 bg-gray-50 hover:bg-tea-100 text-tea-800 font-bold text-lg flex items-center justify-center transition-colors">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Địa chỉ nhận hàng -->
+                            <div>
+                                <label for="address" class="block text-sm font-semibold text-tea-900 mb-1.5">
+                                    Địa chỉ nhận hàng <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute top-3 left-3.5 text-gray-400 pointer-events-none">
+                                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    </span>
+                                    <textarea id="address" name="address" rows="2" required placeholder="Số nhà, đường, xã/phường, quận/huyện, tỉnh/thành phố..."
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:border-tea-600 focus:ring-2 focus:ring-tea-200 outline-none transition-all text-sm resize-none"></textarea>
+                                </div>
+                                <p id="error-address" class="hidden text-xs text-red-500 mt-1">Vui lòng nhập địa chỉ nhận hàng đầy đủ.</p>
+                            </div>
+
+                            <!-- Hình thức thanh toán (Radio buttons trực quan) -->
+                            <div>
+                                <label class="block text-sm font-semibold text-tea-900 mb-2">
+                                    Hình thức thanh toán <span class="text-red-500">*</span>
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="payment" value="Thanh toán khi nhận hàng (COD)" class="peer sr-only" checked>
+                                        <div class="p-3 rounded-xl border border-gray-200 peer-checked:border-tea-600 peer-checked:bg-tea-50 peer-checked:ring-1 peer-checked:ring-tea-600 transition-all text-center h-full flex flex-col items-center justify-center gap-1.5">
+                                            <i data-lucide="banknote" class="w-5 h-5 text-tea-700"></i>
+                                            <span class="text-xs font-semibold text-gray-800">Tiền mặt (COD)</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="payment" value="Chuyển khoản ngân hàng" class="peer sr-only">
+                                        <div class="p-3 rounded-xl border border-gray-200 peer-checked:border-tea-600 peer-checked:bg-tea-50 peer-checked:ring-1 peer-checked:ring-tea-600 transition-all text-center h-full flex flex-col items-center justify-center gap-1.5">
+                                            <i data-lucide="landmark" class="w-5 h-5 text-tea-700"></i>
+                                            <span class="text-xs font-semibold text-gray-800">Chuyển khoản</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="payment" value="Ví điện tử (MoMo / ZaloPay)" class="peer sr-only">
+                                        <div class="p-3 rounded-xl border border-gray-200 peer-checked:border-tea-600 peer-checked:bg-tea-50 peer-checked:ring-1 peer-checked:ring-tea-600 transition-all text-center h-full flex flex-col items-center justify-center gap-1.5">
+                                            <i data-lucide="wallet" class="w-5 h-5 text-tea-700"></i>
+                                            <span class="text-xs font-semibold text-gray-800">Ví điện tử</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Ghi chú thêm -->
+                            <div>
+                                <label for="note" class="block text-sm font-semibold text-tea-900 mb-1.5">
+                                    Ghi chú thêm <span class="text-gray-400 font-normal">(Tùy chọn)</span>
+                                </label>
+                                <input type="text" id="note" name="note" placeholder="VD: Giao giờ hành chính, cần xuất hóa đơn VAT..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-tea-600 focus:ring-2 focus:ring-tea-200 outline-none transition-all text-sm">
+                            </div>
+
+                            <!-- Mobile Live Total -->
+                            <div class="lg:hidden bg-tea-50 rounded-2xl p-4 border border-tea-200 flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs text-tea-700 font-medium">Tạm tính tổng tiền</div>
+                                    <div class="text-[11px] text-gray-500">Chưa gồm phí vận chuyển</div>
+                                </div>
+                                <div id="summary-total-mobile" class="font-display font-bold text-2xl text-earth-700">50.000₫</div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-tea-600 hover:bg-tea-700 text-white font-bold text-base shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                Xác nhận đặt hàng
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-tea-900 text-tea-100 pt-16 pb-8 border-t border-tea-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-tea-800">
+                <!-- Brand info -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tea-500 to-limeeco-500 flex items-center justify-center text-white">
+                            <i data-lucide="leaf" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl text-white tracking-tight">
+                            TEA <span class="text-limeeco-400">RECYCLING</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-tea-200 leading-relaxed max-w-sm mb-5">
+                        Cam kết đồng hành cùng nông nghiệp xanh tuần hoàn, biến phụ phẩm cây chè thành nguồn năng lượng sạch bền vững, giảm thiểu phát thải khí nhà kính và nâng cao giá trị cho người trồng chè Việt Nam.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tea-800 text-limeeco-400 text-xs font-medium border border-tea-700">
+                        <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                        <span>Vì một tương lai Không Rác Thải Nông Nghiệp</span>
+                    </div>
+                </div>
+
+                <!-- Quick links -->
+                <div class="md:col-span-3">
+                    <h4 class="font-display font-bold text-white text-base mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2.5 text-sm text-tea-200">
+                        <li><a href="#home" class="hover:text-limeeco-400 transition-colors">Trang chủ</a></li>
+                        <li><a href="#about" class="hover:text-limeeco-400 transition-colors">Lợi ích sản phẩm</a></li>
+                        <li><a href="#products" class="hover:text-limeeco-400 transition-colors">Bảng giá viên nén</a></li>
+                        <li><a href="#specs" class="hover:text-limeeco-400 transition-colors">Thông số kỹ thuật</a></li>
+                        <li><a href="#order" class="hover:text-limeeco-400 transition-colors">Đặt hàng trực tuyến</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact info -->
+                <div class="md:col-span-4">
+                    <h4 class="font-display font-bold text-white text-base mb-4">Thông tin liên hệ</h4>
+                    <ul class="space-y-3 text-sm text-tea-200">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-limeeco-400 shrink-0 mt-0.5"></i>
+                            <span>Vùng nguyên liệu chè Thái Nguyên, Việt Nam</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-limeeco-400 shrink-0"></i>
+                            <span>Hotline: <a href="tel:0393732818" class="font-bold text-white hover:text-limeeco-400 transition-colors">0393 732 818</a></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-limeeco-400 shrink-0"></i>
+                            <span>contact@tearecycling.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-tea-300">
+                <p>&copy; 2026 TEA RECYCLING. Bảo lưu mọi quyền.</p>
+                <p>Sản phẩm năng lượng sinh khối sạch từ phụ phẩm cây chè.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL XÁC NHẬN ĐƠN HÀNG THÀNH CÔNG -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform transition-all animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-tea-700 to-limeeco-600 p-6 text-white text-center relative">
+                <div class="w-16 h-16 rounded-full bg-white text-tea-700 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <i data-lucide="check" class="w-9 h-9 stroke-[3]"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl">Đặt Hàng Thành Công!</h3>
+                <p class="text-tea-100 text-sm mt-1">Cảm ơn bạn đã chung tay sử dụng năng lượng xanh.</p>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-7 space-y-4">
+                <div class="flex items-center justify-between bg-tea-50 px-4 py-3 rounded-xl border border-tea-100">
+                    <span class="text-sm text-gray-600">Mã đơn hàng:</span>
+                    <span id="modal-order-code" class="font-display font-bold text-tea-800 text-base tracking-wider">#TR-12345</span>
+                </div>
+
+                <div class="space-y-2.5 text-sm border-b border-gray-100 pb-4">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500 shrink-0">Họ và tên:</span>
+                        <span id="modal-name" class="font-semibold text-gray-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500 shrink-0">Số điện thoại:</span>
+                        <span id="modal-phone" class="font-semibold text-gray-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500 shrink-0">Gói &amp; Số lượng:</span>
+                        <span id="modal-qty" class="font-semibold text-tea-700 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500 shrink-0">Địa chỉ nhận hàng:</span>
+                        <span id="modal-address" class="font-medium text-gray-800 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500 shrink-0">Hình thức thanh toán:</span>
+                        <span id="modal-payment" class="font-semibold text-earth-700 text-right"></span>
+                    </div>
+                    <div id="modal-note-row" class="hidden flex justify-between gap-4">
+                        <span class="text-gray-500 shrink-0">Ghi chú:</span>
+                        <span id="modal-note" class="italic text-gray-600 text-right"></span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-1">
+                    <span class="font-semibold text-gray-700">Tổng tiền tạm tính:</span>
+                    <span id="modal-total" class="font-display font-bold text-2xl text-earth-700"></span>
+                </div>
+
+                <p class="text-xs text-gray-500 bg-gray-50 p-3 rounded-xl text-center">
+                    Nhân viên của TEA RECYCLING sẽ gọi điện xác nhận đơn hàng và thông báo phí vận chuyển (nếu có) trong vòng 30 phút làm việc.
+                </p>
+
+                <button type="button" id="close-modal-btn" class="w-full py-3.5 rounded-2xl bg-tea-600 hover:bg-tea-700 text-white font-bold transition-colors shadow-md">
+                    Đóng &amp; Đặt đơn mới
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript xử lý tương tác -->
+    <script>
+        // Khởi tạo icons Lucide
+        lucide.createIcons();
+
+        // Hàm định dạng tiền tệ VND
+        function formatVND(amount) {
+            return new Intl.NumberFormat('vi-VN').format(amount) + '₫';
+        }
+
+        // Xử lý Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Các phần tử Form đặt hàng
+        const packageSelect = document.getElementById('package');
+        const quantityInput = document.getElementById('quantity');
+        const unitLabel = document.getElementById('unit-label');
+        const qtyMinus = document.getElementById('qty-minus');
+        const qtyPlus = document.getElementById('qty-plus');
+
+        const summaryPackageName = document.getElementById('summary-package-name');
+        const summaryQtyText = document.getElementById('summary-qty-text');
+        const summaryTotalDesktop = document.getElementById('summary-total-desktop');
+        const summaryTotalMobile = document.getElementById('summary-total-mobile');
+
+        // Hàm cập nhật tính tổng tiền tự động
+        function updateTotal() {
+            const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+            const price = parseInt(selectedOption.getAttribute('data-price'), 10);
+            const unit = selectedOption.getAttribute('data-unit');
+            let qty = parseInt(quantityInput.value, 10);
+
+            if (isNaN(qty) || qty < 1) {
+                qty = 1;
+            }
+
+            const total = price * qty;
+            unitLabel.textContent = unit;
+            summaryPackageName.textContent = selectedOption.text.split('(')[0].trim();
+            summaryQtyText.textContent = `x ${qty} ${unit}`;
+            summaryTotalDesktop.textContent = formatVND(total);
+            summaryTotalMobile.textContent = formatVND(total);
+        }
+
+        packageSelect.addEventListener('change', updateTotal);
+        quantityInput.addEventListener('input', updateTotal);
+
+        qtyMinus.addEventListener('click', () => {
+            let current = parseInt(quantityInput.value, 10) || 1;
+            if (current > 1) {
+                quantityInput.value = current - 1;
+                updateTotal();
+            }
+        });
+
+        qtyPlus.addEventListener('click', () => {
+            let current = parseInt(quantityInput.value, 10) || 1;
+            quantityInput.value = current + 1;
+            updateTotal();
+        });
+
+        // Hàm chọn gói sản phẩm từ bảng giá và cuộn mượt xuống form
+        window.selectProduct = function(packageValue, qty, _price) {
+            packageSelect.value = packageValue;
+            quantityInput.value = qty;
+            updateTotal();
+            const orderSection = document.getElementById('order');
+            orderSection.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Xử lý submit form đặt hàng & hiển thị modal xác nhận
+        const orderForm = document.getElementById('order-form');
+        const orderModal = document.getElementById('order-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Lấy dữ liệu
+            const fullname = document.getElementById('fullname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const note = document.getElementById('note').value.trim();
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+            const price = parseInt(selectedOption.getAttribute('data-price'), 10);
+            const unit = selectedOption.getAttribute('data-unit');
+            const qty = Math.max(1, parseInt(quantityInput.value, 10) || 1);
+            const total = price * qty;
+
+            // Validate cơ bản
+            let isValid = true;
+
+            if (!fullname) {
+                document.getElementById('error-fullname').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-fullname').classList.add('hidden');
+            }
+
+            // Kiểm tra số điện thoại Việt Nam (9-11 chữ số)
+            const phoneRegex = /^[0-9]{9,11}$/;
+            const cleanPhone = phone.replace(/[\s.-]/g, '');
+            if (!phoneRegex.test(cleanPhone)) {
+                document.getElementById('error-phone').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-phone').classList.add('hidden');
+            }
+
+            if (!address) {
+                document.getElementById('error-address').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('error-address').classList.add('hidden');
+            }
+
+            if (!isValid) return;
+
+            // Sinh mã đơn hàng ngẫu nhiên
+            const randomCode = 'TR-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Điền thông tin vào Modal
+            document.getElementById('modal-order-code').textContent = '#' + randomCode;
+            document.getElementById('modal-name').textContent = fullname;
+            document.getElementById('modal-phone').textContent = phone;
+            document.getElementById('modal-qty').textContent = `${selectedOption.text.split('(')[0].trim()} (SL: ${qty} ${unit})`;
+            document.getElementById('modal-address').textContent = address;
+            document.getElementById('modal-payment').textContent = payment;
+            document.getElementById('modal-total').textContent = formatVND(total);
+
+            const noteRow = document.getElementById('modal-note-row');
+            if (note) {
+                document.getElementById('modal-note').textContent = note;
+                noteRow.classList.remove('hidden');
+            } else {
+                noteRow.classList.add('hidden');
+            }
+
+            // Hiển thị modal
+            orderModal.classList.remove('hidden');
+        });
+
+        // Đóng modal và reset form để đặt đơn mới
+        closeModalBtn.addEventListener('click', () => {
+            orderModal.classList.add('hidden');
+            orderForm.reset();
+            packageSelect.value = '20kg';
+            quantityInput.value = 1;
+            updateTotal();
+        });
+
+        // Đóng modal khi click ra ngoài vùng trắng
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                orderModal.classList.add('hidden');
+            }
+        });
+
+        // Khởi chạy tính tiền lần đầu
+        updateTotal();
+    </script>
+</body>
+</html>
